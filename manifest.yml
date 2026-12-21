@@ -1,0 +1,33 @@
+app:
+  id: ari:cloud:ecosystem::app/42f551af-0f72-4c2c-bb16-568bf76ba386
+  runtime:
+    name: nodejs26.x
+
+modules:
+  jira:issuePanel:
+    - key: calibrate-issue-panel
+      resource: main
+      render: native
+      title: Calibrate
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:adminPage:
+    - key: calibrate-profile-settings
+      resource: profile-admin
+      render: native
+      resolver:
+        function: profile-admin-resolver
+      title: Calibrate profiles
+  function:
+    - key: profile-admin-resolver
+      handler: resolvers/index.handler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: profile-admin
+    path: src/frontend/profile-admin.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
